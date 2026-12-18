@@ -9,6 +9,7 @@ import { useDispatch } from 'react-redux';
 import { login, setLoading } from './app/features/authSlice';
 import api from './configs/api';
 import {Toaster} from 'react-hot-toast';
+import ATSAnalyzer from './pages/ATSAnalyzer';
 
 function App() {
 
@@ -48,6 +49,7 @@ useEffect(()=>{
         <Route path='app' element={<Layout />}>
           <Route index element={<Dashboard />}/>
           <Route path='builder/:resumeId' element={<ResumeBuilder />}/>
+          <Route path='ats-analyzer' element={<ATSAnalyzer />}/>
         </Route>
 
         <Route path='view/:resumeId' element={<Preview />}/>

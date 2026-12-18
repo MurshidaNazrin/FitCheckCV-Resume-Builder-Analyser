@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Plus, UploadCloud, FileText, Pencil, Trash2, X, Calendar, LoaderCircle } from 'lucide-react';
+import { Plus, UploadCloud, FileText, Pencil, Trash2, X, Calendar, LoaderCircle, ScanSearch } from 'lucide-react';
 import { dummyResumeData } from '../assets/assets';
 import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
@@ -8,7 +8,7 @@ import api from '../configs/api';
 import pdfToText from 'react-pdftotext';
 
 function Dashboard() {
-  const { user, token } = useSelector(state =>state.auth);
+  const { user, token } = useSelector(state => state.auth);
 
   const colors = ['#31adcd', '#1F3864', '#168F8B', '#4A2C5A', '#1E4D2B'];
 
@@ -23,16 +23,16 @@ function Dashboard() {
   const navigate = useNavigate();
 
   const loadAllResumes = async () => {
-   try {
-    const {data} = await api.get('/api/users/resumes', {headers: {Authorization: token}})
-    console.log(data);
-     setAllResumes(data.resumes);
+    try {
+      const { data } = await api.get('/api/users/resumes', { headers: { Authorization: token } })
+      console.log(data);
+      setAllResumes(data.resumes);
 
-   } catch (error) {
-    console.log(error);
-    
-    toast.error(error?.response?.data?.message || error.message || 'Something went wrong')
-   }
+    } catch (error) {
+      console.log(error);
+
+      toast.error(error?.response?.data?.message || error.message || 'Something went wrong')
+    }
   };
 
   useEffect(() => {
@@ -50,7 +50,7 @@ function Dashboard() {
   const createResume = async (event) => {
     try {
       event.preventDefault();
-      const { data } = await api.post('/api/resumes/create',{title},{
+      const { data } = await api.post('/api/resumes/create', { title }, {
         headers: {
           Authorization: token
         }
@@ -61,27 +61,29 @@ function Dashboard() {
       resetModals();
       navigate(`/app/builder/${data.resume._id}`);
     } catch (error) {
-     toast.error(error?.response?.data?.message || error.message || 'Something went wrong');
+      toast.error(error?.response?.data?.message || error.message || 'Something went wrong');
     }
   };
 
   const uploadResume = async (event) => {
     event.preventDefault();
-      setIsLoading(true);
+    setIsLoading(true);
     try {
       const resumeText = await pdfToText(resumeFile);
       // console.log({ title, resumeText });
-      const {data} = await api.post('/api/ai/upload-resume', {title, resumeText},
-        {headers:{
-          Authorization: token
-        }})
+      const { data } = await api.post('/api/ai/upload-resume', { title, resumeText },
+        {
+          headers: {
+            Authorization: token
+          }
+        })
       // setTitle('')
       // setResumeFile(null)
       // setShowUploadResume(false)
       navigate(`/app/builder/${data.resumeId}`)
     } catch (error) {
       console.log(error.response?.data);
-      
+
       toast.error(error?.response?.data?.message || error.message || 'Something went wrong');
     }
     setIsLoading(false);
@@ -90,35 +92,39 @@ function Dashboard() {
   const editTitle = async (event) => {
     try {
       event.preventDefault();
-      const {data} = await api.put('/api/resumes/update', {resumeId: editResumeId,
-        resumeData: {title}}, {headers: {Authorization: token}});
-      setAllResumes(allResumes.map(resume => resume._id === editResumeId ? 
-      {...resume, title} : resume)) 
-       resetModals(); 
-       toast.success(data.message);
+      const { data } = await api.put('/api/resumes/update', {
+        resumeId: editResumeId,
+        resumeData: { title }
+      }, { headers: { Authorization: token } });
+      setAllResumes(allResumes.map(resume => resume._id === editResumeId ?
+        { ...resume, title } : resume))
+      resetModals();
+      toast.success(data.message);
     } catch (error) {
       console.log(error);
-      
-       toast.error(error?.response?.data?.message || error.message || 'Something went wrong');
-    } 
+
+      toast.error(error?.response?.data?.message || error.message || 'Something went wrong');
+    }
   };
 
   const deleteResume = async (resumeId) => {
     try {
-       const isConfirmed = window.confirm('Are you sure you want to delete this resume?');
-    if (isConfirmed) {
-      const {data} = await api.delete(`/api/resumes/delete/${resumeId}`,
-        {headers: {
-          Authorization: token
-        }}
-      );
-      setAllResumes(allResumes.filter(resume => resume._id !== resumeId))
-      toast.success(data.message);
-    }
+      const isConfirmed = window.confirm('Are you sure you want to delete this resume?');
+      if (isConfirmed) {
+        const { data } = await api.delete(`/api/resumes/delete/${resumeId}`,
+          {
+            headers: {
+              Authorization: token
+            }
+          }
+        );
+        setAllResumes(allResumes.filter(resume => resume._id !== resumeId))
+        toast.success(data.message);
+      }
     } catch (error) {
-       toast.error(error?.response?.data?.message || error.message || 'Something went wrong');
+      toast.error(error?.response?.data?.message || error.message || 'Something went wrong');
     }
-   
+
   };
 
   return (
@@ -158,12 +164,29 @@ function Dashboard() {
             <div className="p-3.5 rounded-full bg-[#31adcd]/10 text-[#31adcd] group-hover:bg-[#31adcd] group-hover:text-white transition-all duration-200">
               <UploadCloud className="size-7" />
             </div>
+
             <div className="text-center">
               <p className="text-sm font-semibold text-slate-700 group-hover:text-[#31adcd] transition-colors">
                 Upload Existing
               </p>
               <p className="text-xs text-slate-400 mt-0.5">Import PDF</p>
             </div>
+          </button>
+
+          <button onClick={() => navigate('/app/ats-analyzer')}
+            className='w-full sm:w-48 h-48 bg-white flex flex-col items-center justify-center rounded-xl gap-3 text-slate-600 border-2 border-dashed border-slate-200 group hover:border-[#31adcd] hover:bg-[#31adcd]/[0.03] hover:shadow-md transition-all duration-200 cursor-pointer'
+          >
+            <div className="p-3.5 rounded-full bg-[#31adcd]/10 text-[#31adcd] group-hover:bg-[#31adcd] group-hover:text-white transition-all duration-200">
+              <ScanSearch className="size-7" />
+            </div>
+
+            <div className="text-center">
+              <p className="text-sm font-semibold text-slate-700 group-hover:text-[#31adcd] transition-colors">
+                ATS Resume Analyzer
+              </p>
+              <p className="text-xs text-slate-400 mt-0.5">Check ATS Score</p>
+            </div>
+
           </button>
         </div>
 
@@ -356,8 +379,8 @@ function Dashboard() {
                 <label
                   htmlFor="resume-input"
                   className={`flex flex-col items-center justify-center gap-2 border-2 border-dashed rounded-xl p-6 transition-all cursor-pointer ${resumeFile
-                      ? 'border-[#31adcd] bg-[#31adcd]/5 text-[#31adcd]'
-                      : 'border-slate-300 text-slate-400 hover:border-[#31adcd] hover:text-[#31adcd] hover:bg-slate-50'
+                    ? 'border-[#31adcd] bg-[#31adcd]/5 text-[#31adcd]'
+                    : 'border-slate-300 text-slate-400 hover:border-[#31adcd] hover:text-[#31adcd] hover:bg-slate-50'
                     }`}
                 >
                   <UploadCloud className="size-10 stroke-1.5" />
@@ -395,9 +418,9 @@ function Dashboard() {
                   disabled={!resumeFile}
                   className="px-5 py-2.5 text-sm font-medium bg-[#31adcd] hover:bg-[#2693b0] disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg shadow-xs transition-colors cursor-pointer"
                 >
-                {isLoading && <LoaderCircle className='animate-spin size-4 text-white'/>}
-                {isLoading ? 'Uploading....': "Upload & Continue"}
-                  
+                  {isLoading && <LoaderCircle className='animate-spin size-4 text-white' />}
+                  {isLoading ? 'Uploading....' : "Upload & Continue"}
+
                 </button>
               </div>
             </form>

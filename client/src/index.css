@@ -19,3 +19,31 @@
     focus:border-blue-400 rounded-lg resize-none;
   }
 }
+
+
+/* ats result report */
+@media print{
+  body *{
+    visibility: hidden;
+  }
+
+  #ats-report,
+  #ats-report *{
+    visibility: visible;
+  }
+
+  #ats-report{
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none;
+    box-shadow: none;
+    padding: 20px;
+  }
+
+  @page{
+    size: A4;
+    margin: 10mm;
+  }
+}

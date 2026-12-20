@@ -18,7 +18,7 @@ const analyzeResume = (resumeText, jobDescription) => {
         return {
             matchedKeywords: [],
             missingKeywords: [],
-            matchPercentage: 0
+            matchedPercentage: 0
         };
     }
 

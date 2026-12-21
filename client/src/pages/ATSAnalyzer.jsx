@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import toast from 'react-hot-toast';
+import { useSelector } from 'react-redux';
+import api from '../configs/api.js';
 import ResumeUpload from '../components/ats/ResumeUpload';
 import JobDescription from '../components/ats/JobDescription';
 import AnalyzeButton from '../components/ats/AnalyzeButton';
 import extractResumeText from '../utils/extractResumeText';
 import ResumePreview from '../components/ats/ResumePreview';
-import analyzeResume from '../utils/analyzeResume';
+// import analyzeResume from '../utils/analyzeResume';
 import MatchScore from '../components/ats/MatchScore';
 import Matchedkeywords from '../components/ats/Matchedkeywords'
 import MissingKeywords from '../components/ats/MissingKeywords';
@@ -17,6 +19,8 @@ import DownloadReportBtn from '../components/ats/DownloadReportBtn';
 
 
 function ATSAnalyzer() {
+    const { token } = useSelector(state => state.auth);
+
     const [loading, setLoading] = useState(false);
     const [resumeFile, setResumeFile] = useState(null);
     const [jobDetails, setJobDetails] = useState({
@@ -45,12 +49,19 @@ function ATSAnalyzer() {
 
             const text = await extractResumeText(resumeFile);
             setExtractedText(text);
-            // console.log('extracted tesxt:', text);
 
-            const result = analyzeResume(text, jobDetails.description);
+            const response = await api.post('/api/ai/analyze-resume-ats', {
+                resumeText: text,
+                jobDescription: jobDetails.description
+            },
+                {
+                    headers: {
+                        Authorization: token
+                    }
+                }
+            );
 
-            setAnalysisResult(result);
-            console.log('analysis Result:', result);
+            setAnalysisResult(response.data.analysisResult);
 
             toast.success('Resume analysis completed successfully!');
         } catch (error) {
@@ -115,6 +126,8 @@ function ATSAnalyzer() {
                                 matchedPercentage={analysisResult.matchedPercentage}
                                 matchedCount={analysisResult.matchedKeywords.length}
                                 missingCount={analysisResult.missingKeywords.length}
+                                strengths={analysisResult.strengths}
+                                weaknesses={analysisResult.weaknesses}
                             />
 
                             <MatchScore matchPercentage={analysisResult.matchedPercentage}
@@ -132,10 +145,12 @@ function ATSAnalyzer() {
                             </div>
 
                             <KeywordSuggestions
-                                keywords={analysisResult.missingKeywords}
+                                suggestions={analysisResult.suggestions}
                             />
 
-                            <ResumeTips />
+                            <ResumeTips 
+                               tips={analysisResult.resumeTips}
+                            />
 
 
                             {/* Download Report Button */}

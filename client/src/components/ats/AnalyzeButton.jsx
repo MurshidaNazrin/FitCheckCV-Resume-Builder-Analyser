@@ -9,12 +9,12 @@ function AnalyzeButton({ onAnalyze, loading }) {
                 disabled={loading}
                 className='w-full flex items-center justify-center gap-2 bg-[#1e8fab] hover:bg-[#14819c]
                   text-white font-medium py-3 px-5 rounded-xl transition-all duration-200 disabled:opacity-60
-                  disabled:ocursor-not-allowed'
+                  disabled:cursor-not-allowed'
             >
                 {loading ? (
                     <>
                        <LoaderCircle className='size-5 animate-spin'/>
-                       Extracting Resume...
+                       Analyzing Resume...
                     </>
                 ):(
                     <>

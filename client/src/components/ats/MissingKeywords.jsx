@@ -1,6 +1,6 @@
 import { AlertCircle, Tags } from "lucide-react"
 
-function MissingKeywords({ keywords }) {
+function MissingKeywords({ keywords = [] }) {
   return (
     <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
       <div className="flex items-center gap-3 mb-5">
@@ -14,7 +14,7 @@ function MissingKeywords({ keywords }) {
             </h2>
 
             <p className="text-sm text-slate-500 mt-0.5">
-                Keywords not found in your resume.
+                 Relevant skills and requirements not identified in your resume.
             </p>
         </div>
 
@@ -37,7 +37,7 @@ function MissingKeywords({ keywords }) {
         </div>
       ):(
         <p className="text-sm text-slate-500 text-center py-5">
-            Great! No missing keyword found.
+            Great! No relevant missing keywords identified.
         </p>
       )}
     </div>

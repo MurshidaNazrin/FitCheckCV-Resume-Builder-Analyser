@@ -14,7 +14,7 @@ function Matchedkeywords({keywords =[]}) {
             </h2>
 
             <p className="text-sm text-slate-500 mt-0.5">
-                Keywords found in your resume.
+                Skills and requirements identified as matching your resume.
             </p>
           </div>
 

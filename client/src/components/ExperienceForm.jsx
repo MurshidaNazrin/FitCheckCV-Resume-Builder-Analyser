@@ -1,15 +1,5 @@
-import {
-  AlertCircle,
-  BadgeCheck,
-  BriefcaseBusiness,
-  Building2,
-  Calendar,
-  CheckCircle2,
-  Loader2,
-  Plus,
-  Trash2,
-  Wand2,
-} from 'lucide-react';
+import { AlertCircle, BadgeCheck, BriefcaseBusiness, Building2, Calendar, CheckCircle2, Loader2,
+  Plus, Trash2, Wand2, } from 'lucide-react';
 import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
 import api from '../configs/api';

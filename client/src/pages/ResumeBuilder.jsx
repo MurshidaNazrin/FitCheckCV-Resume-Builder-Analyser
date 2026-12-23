@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { dummyResumeData } from '../assets/assets';
+// import { dummyResumeData } from '../assets/assets';
 import {
   Briefcase,
   Check,
@@ -65,7 +65,7 @@ function ResumeBuilder() {
       const {data} = await api.get(`/api/resumes/get/${resumeId}`, {
         headers: {Authorization : token}
       })
-        console.log(data);
+        // console.log(data);
         
       if(data.resume){
         setResumeData(data.resume)
@@ -164,7 +164,7 @@ function ResumeBuilder() {
 
   return (
     <div className="min-h-screen bg-slate-50/80 text-slate-800">
-      {/* Floating Toast Notification */}
+      {/* Notification */}
       {statusMessage && (
         <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl transition-all">
           <span className="flex size-5 items-center justify-center rounded-full bg-[#31adcd] text-white">

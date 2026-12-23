@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { Routes,Route } from 'react-router-dom';
 import Home from './pages/Home';
 import Layout from './pages/Layout';
@@ -10,6 +10,7 @@ import { login, setLoading } from './app/features/authSlice';
 import api from './configs/api';
 import {Toaster} from 'react-hot-toast';
 import ATSAnalyzer from './pages/ATSAnalyzer';
+import ATSHistory from './pages/ATSHistory';
 
 function App() {
 
@@ -50,6 +51,7 @@ useEffect(()=>{
           <Route index element={<Dashboard />}/>
           <Route path='builder/:resumeId' element={<ResumeBuilder />}/>
           <Route path='ats-analyzer' element={<ATSAnalyzer />}/>
+          <Route path='ats-history' element={<ATSHistory />}/>
         </Route>
 
         <Route path='view/:resumeId' element={<Preview />}/>

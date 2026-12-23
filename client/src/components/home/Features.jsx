@@ -4,12 +4,12 @@ import { useSelector } from 'react-redux';
 
 function Features() {
     const navigate = useNavigate();
-    const {token} = useSelector(state => state.auth);
+    const { token } = useSelector(state => state.auth);
 
-    const handleTryFeature = ()=>{
-        if(token){
+    const handleTryFeature = () => {
+        if (token) {
             navigate('/app')
-        }else{
+        } else {
             navigate('/login')
         }
     }
@@ -72,11 +72,10 @@ function Features() {
                 {featuresData.map((feature, index) => (
                     <div
                         key={index}
-                        className={`group relative rounded-2xl transition-all duration-300 hover:-translate-y-1.5 ${
-                            feature.featured
+                        className={`group relative rounded-2xl transition-all duration-300 hover:-translate-y-1.5 ${feature.featured
                                 ? 'p-0.5 bg-linear-to-t from-[#31adcd] to-[#7bc0c5] shadow-xl shadow-[#31adcd]/15'
                                 : 'border border-slate-200/80 hover:border-[#31adcd]/50 shadow-sm hover:shadow-xl hover:shadow-[#31adcd]/10'
-                        }`}
+                            }`}
                     >
                         <div className="h-full p-8 rounded-[14px] bg-white hover:bg-[#F0F9FF]/60 transition-colors duration-300 flex flex-col justify-between">
                             <div>
@@ -85,11 +84,10 @@ function Features() {
                                     <div className="p-3 rounded-xl bg-[#E0F7FA]/80 border border-[#31adcd]/20">
                                         {feature.icon}
                                     </div>
-                                    <span className={`text-xs font-medium px-3 py-1 rounded-full ${
-                                        feature.featured
+                                    <span className={`text-xs font-medium px-3 py-1 rounded-full ${feature.featured
                                             ? 'bg-[#31adcd] text-white'
                                             : 'bg-slate-100 text-slate-600'
-                                    }`}>
+                                        }`}>
                                         {feature.badge}
                                     </span>
                                 </div>
@@ -113,31 +111,31 @@ function Features() {
                             </div> */}
 
 
-                             <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleTryFeature();
-                }}
-                className="mt-6 pt-4 border-t border-slate-100 flex items-center text-sm font-semibold text-[#31adcd] hover:text-[#217e96] cursor-pointer w-full text-left"
-              >
-                <span>Try this feature</span>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="ml-1.5 transition-transform duration-300 group-hover:translate-x-1"
-                >
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
-              </button>
+                            <button
+                                type="button"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleTryFeature();
+                                }}
+                                className="mt-6 pt-4 border-t border-slate-100 flex items-center text-sm font-semibold text-[#31adcd] hover:text-[#217e96] cursor-pointer w-full text-left"
+                            >
+                                <span>Try this feature</span>
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    className="ml-1.5 transition-transform duration-300 group-hover:translate-x-1"
+                                >
+                                    <path d="M5 12h14" />
+                                    <path d="m12 5 7 7-7 7" />
+                                </svg>
+                            </button>
                         </div>
                     </div>
                 ))}

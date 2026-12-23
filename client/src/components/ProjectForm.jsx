@@ -1,13 +1,5 @@
-import {
-  CheckCircle2,
-  FileText,
-  FolderGit2,
-  Layers,
-  Plus,
-  Rocket,
-  Trash2,
-} from 'lucide-react';
-import React from 'react';
+import { CheckCircle2, FileText, FolderGit2, Layers, Plus,
+  Rocket, Trash2 } from 'lucide-react';
 
 const ProjectForm = ({ data = [], onChange }) => {
   const addProject = () => {

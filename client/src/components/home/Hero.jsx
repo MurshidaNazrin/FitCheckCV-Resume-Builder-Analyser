@@ -1,11 +1,22 @@
 import React from 'react';
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
-import { Link } from 'react-router-dom';
-import {useSelector} from 'react-redux'
+import { Link, useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { logout } from '../../app/features/authSlice';
 
 function Hero() {
-    const {user} = useSelector(state => state.auth)
+    const { user } = useSelector(state => state.auth)
     const [menuOpen, setMenuOpen] = React.useState(false);
+
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+
+
+    const logoutUser = () => {
+        navigate('/');
+        dispatch(logout());
+    };
+
     return (
         <>
             <style>
@@ -28,7 +39,7 @@ function Hero() {
                         <a className='text-sm text-neutral-800' href='#'>Home</a>
                         <a className='text-sm text-neutral-800' href='#features'>Features</a>
                         <a className='text-sm text-neutral-800' href='#testimonials'>Testimonials</a>
-                        <a className='text-sm text-neutral-800' href='#contact'>Contact</a>
+                        {/* <a className='text-sm text-neutral-800' href='#contact'>Contact</a> */}
 
                         <div className='flex flex-col items-center gap-3 md:hidden mt-2'>
                             <Link
@@ -48,7 +59,7 @@ function Hero() {
                                 Login
                             </Link>
 
-                             <Link
+                            <Link
                                 to="/app"
                                 onClick={() => setMenuOpen(false)}
                                 className='px-6 py-2.5 bg-[#31adcd] hover:bg-[#3ccef6] active:scale-95 rounded-full
@@ -56,6 +67,18 @@ function Hero() {
                             >
                                 Dashboard
                             </Link>
+
+                            <button
+                                onClick={() => {
+                                    setMenuOpen(false);
+                                    logoutUser();
+                                }}
+                                className='px-6 py-2.5 border border-neutral-300 text-neutral-700 hover:bg-[#31adcd] hover:border-[#31adcd] hover:text-white active:scale-95 rounded-full text-sm transition'
+                                hidden={!user}
+                            >
+                                Logout
+                            </button>
+
                         </div>
                         <button aria-label='close menu' className='size-6 md:hidden' onClick={() => setMenuOpen(false)}>
                             <svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' className='lucide lucide-x'>
@@ -64,7 +87,7 @@ function Hero() {
                         </button>
                     </div>
 
-                   
+
                     <div className='max-md:hidden flex items-center gap-3'>
                         <Link
                             to="/app?state=register"
@@ -82,13 +105,21 @@ function Hero() {
                         </Link>
 
                         <Link
-                                to="/app"
-                                onClick={() => setMenuOpen(false)}
-                                className='px-6 py-2.5 bg-[#31adcd] hover:bg-[#3ccef6] active:scale-95 rounded-full
+                            to="/app"
+                            onClick={() => setMenuOpen(false)}
+                            className='px-6 py-2.5 bg-[#31adcd] hover:bg-[#3ccef6] active:scale-95 rounded-full
                                  text-white text-sm' hidden={!user}
-                            >
-                                Dashboard
-                            </Link>
+                        >
+                            Dashboard
+                        </Link>
+
+                        <button
+                            onClick={logoutUser}
+                            className='px-6 py-2.5 border border-neutral-300 text-neutral-700 hover:bg-[#31adcd] hover:border-[#31adcd] hover:text-white active:scale-95 rounded-full text-sm cursor-pointer transition'
+                            hidden={!user}
+                        >
+                            Logout
+                        </button>
                     </div>
 
                     {/* BURGER MENU */}
@@ -111,10 +142,10 @@ function Hero() {
                             Upload your current resume for instant ATS feedback, or build a recruiter-ready version from scratch in minutes.
                         </p>
 
-                        <div className="flex items-center border gap-2 border-neutral-300 h-13 max-w-110 w-full rounded-full overflow-hidden mt-6 mx-auto md:mx-0">
+                        {/* <div className="flex items-center border gap-2 border-neutral-300 h-13 max-w-110 w-full rounded-full overflow-hidden mt-6 mx-auto md:mx-0">
                             <input type="email" placeholder="Enter your email" className="w-full h-full pl-6 outline-none text-sm bg-transparent text-neutral-600" required />
                             <button type="submit" className="bg-indigo-600 hover:bg-indigo-600 w-56 h-10 rounded-full text-sm text-slate-50 cursor-pointer mr-1.5">Subscribe now</button>
-                        </div>
+                        </div> */}
 
                         {/* Avatars + Stars */}
                         <div className="flex items-center mt-10 mx-auto md:mx-0">

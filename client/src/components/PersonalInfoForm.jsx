@@ -1,17 +1,7 @@
-
-import {
-  BriefcaseBusiness,
-  Camera,
-  CheckCircle2,
-  Globe,
+import { BriefcaseBusiness, Camera, CheckCircle2, Globe,
 //   Linkedin,
-  Mail,
-  MapPin,
-  Phone,
-  Sparkles,
-  User,
-} from 'lucide-react';
-import React from 'react';
+Mail, MapPin, Phone, Sparkles, User, } from 'lucide-react';
+
 
 const PersonalInfoForm = ({ data, onChange, removeBackground, setRemoveBackground, accentColor }) => {
   const handleChange = (field, value) => {
@@ -28,7 +18,7 @@ const PersonalInfoForm = ({ data, onChange, removeBackground, setRemoveBackgroun
     { key: 'website', label: 'Personal Website', icon: Globe, type: 'url' },
   ];
 
-  // Derived progress & lightweight validation status (no extra state added)
+  
   const completedCount = fields.filter((f) => Boolean(data?.[f.key]?.trim())).length;
   const completionPercent = Math.round((completedCount / fields.length) * 100);
   const isEmailInvalid =

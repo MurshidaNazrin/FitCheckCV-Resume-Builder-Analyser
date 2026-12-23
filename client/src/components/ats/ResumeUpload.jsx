@@ -1,9 +1,9 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { FileCheck2, FileText, UploadCloud, File, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 
-const ResumeUpload = ({ file, onFileSelect, onRemove}) => {
+const ResumeUpload = ({ file, onFileSelect, onRemove }) => {
 
     const inputRef = useRef(null);
 
@@ -11,7 +11,7 @@ const ResumeUpload = ({ file, onFileSelect, onRemove}) => {
 
     // File validation
     const validateFile = (selectedFile) => {
-        
+
         if (!selectedFile) return;
 
         const allowedTypes = [
@@ -69,7 +69,7 @@ const ResumeUpload = ({ file, onFileSelect, onRemove}) => {
 
     const handleRemove = () => {
         onRemove();
-         setExtractedText('');
+        setExtractedText('');
         toast.success('Resume removed successfully!');
     };
 
@@ -192,7 +192,7 @@ const ResumeUpload = ({ file, onFileSelect, onRemove}) => {
 
         </div>
 
-       
+
     );
 };
 

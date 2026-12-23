@@ -1,13 +1,5 @@
-import {
-  AlertCircle,
-  Award,
-  CheckCircle2,
-  Lightbulb,
-  Plus,
-  Wrench,
-  X,
-} from 'lucide-react';
-import React, { useState } from 'react';
+import { AlertCircle, Award, CheckCircle2, Lightbulb, Plus, Wrench, X } from 'lucide-react';
+import { useState } from 'react';
 
 const SkillsForm = ({ data = [], onChange }) => {
   const [newSkill, setNewSkill] = useState('');

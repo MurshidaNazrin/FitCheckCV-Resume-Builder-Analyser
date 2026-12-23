@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { dummyResumeData } from '../assets/assets';
+import { useEffect, useState } from 'react';
+// import { dummyResumeData } from '../assets/assets';
 import { useParams } from 'react-router-dom';
 import ResumePreview from '../components/ResumePreview';
 import Loader from '../components/Loader';
@@ -14,11 +14,11 @@ const Preview = () => {
 
   const loadResume = async () => {
     try {
-      const {data} = await api.get('/api/resumes/public/' + resumeId)
+      const { data } = await api.get('/api/resumes/public/' + resumeId)
       setResumeData(data.resume)
     } catch (error) {
-      console.log(error.message);   
-    }finally{
+      console.log(error.message);
+    } finally {
       setIsLoading(false)
     }
   };

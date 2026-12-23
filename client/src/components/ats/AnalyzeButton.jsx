@@ -13,13 +13,13 @@ function AnalyzeButton({ onAnalyze, loading }) {
             >
                 {loading ? (
                     <>
-                       <LoaderCircle className='size-5 animate-spin'/>
-                       Analyzing Resume...
+                        <LoaderCircle className='size-5 animate-spin' />
+                        Analyzing Resume...
                     </>
-                ):(
+                ) : (
                     <>
-                    <Sparkles className='size-5'/>
-                    Analyze Resume
+                        <Sparkles className='size-5' />
+                        Analyze Resume
                     </>
                 )}
             </button>

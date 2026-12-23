@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
-import { Plus, UploadCloud, FileText, Pencil, Trash2, X, Calendar, LoaderCircle, ScanSearch } from 'lucide-react';
-import { dummyResumeData } from '../assets/assets';
+import { useEffect, useState } from 'react';
+import { Plus, UploadCloud, FileText, Pencil, Trash2, X, Calendar, LoaderCircle, ScanSearch, History } from 'lucide-react';
+// import { dummyResumeData } from '../assets/assets';
 import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import toast from 'react-hot-toast';
@@ -77,9 +77,6 @@ function Dashboard() {
             Authorization: token
           }
         })
-      // setTitle('')
-      // setResumeFile(null)
-      // setShowUploadResume(false)
       navigate(`/app/builder/${data.resumeId}`)
     } catch (error) {
       console.log(error.response?.data);
@@ -142,6 +139,8 @@ function Dashboard() {
 
         {/* Quick Actions */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:flex gap-4">
+
+          {/* create resume */}
           <button
             onClick={() => setShowCreateResume(true)}
             className="w-full sm:w-48 h-48 bg-white flex flex-col items-center justify-center rounded-xl gap-3 text-slate-600 border-2 border-dashed border-slate-200 group hover:border-[#31adcd] hover:bg-[#31adcd]/[0.03] hover:shadow-md transition-all duration-200 cursor-pointer"
@@ -157,6 +156,8 @@ function Dashboard() {
             </div>
           </button>
 
+
+          {/* upload existing */}
           <button
             onClick={() => setShowUploadResume(true)}
             className="w-full sm:w-48 h-48 bg-white flex flex-col items-center justify-center rounded-xl gap-3 text-slate-600 border-2 border-dashed border-slate-200 group hover:border-[#31adcd] hover:bg-[#31adcd]/[0.03] hover:shadow-md transition-all duration-200 cursor-pointer"
@@ -173,6 +174,8 @@ function Dashboard() {
             </div>
           </button>
 
+
+          {/* ats analyzer */}
           <button onClick={() => navigate('/app/ats-analyzer')}
             className='w-full sm:w-48 h-48 bg-white flex flex-col items-center justify-center rounded-xl gap-3 text-slate-600 border-2 border-dashed border-slate-200 group hover:border-[#31adcd] hover:bg-[#31adcd]/[0.03] hover:shadow-md transition-all duration-200 cursor-pointer'
           >
@@ -188,6 +191,28 @@ function Dashboard() {
             </div>
 
           </button>
+
+
+          {/* ats history */}
+          <button
+            onClick={() => navigate('/app/ats-history')}
+            className="w-full sm:w-48 h-48 bg-white flex flex-col items-center justify-center rounded-xl gap-3 text-slate-600 border-2 border-dashed border-slate-200 group hover:border-[#31adcd] hover:bg-[#31adcd]/[0.03] hover:shadow-md transition-all duration-200 cursor-pointer"
+          >
+            <div className="p-3.5 rounded-full bg-[#31adcd]/10 text-[#31adcd] group-hover:bg-[#31adcd] group-hover:text-white transition-all duration-200">
+              <History className="size-7" />
+            </div>
+
+            <div className="text-center">
+              <p className="text-sm font-semibold text-slate-700 group-hover:text-[#31adcd] transition-colors">
+                ATS Analysis History
+              </p>
+              <p className="text-xs text-slate-400 mt-0.5">
+                View Previous Reports
+              </p>
+            </div>
+          </button>
+
+
         </div>
 
         {/* Divider */}

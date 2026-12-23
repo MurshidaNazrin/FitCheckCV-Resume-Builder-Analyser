@@ -1,10 +1,10 @@
 import { BriefcaseBusiness, Building2, FileText, X } from 'lucide-react'
-import React from 'react'
+
 
 function JobDescription({ jobDetails, setJobDetails }) {
 
-  const handleChange=(e)=>{
-    const {name,value} = e.target;
+  const handleChange = (e) => {
+    const { name, value } = e.target;
 
     setJobDetails(prev => ({
       ...prev, [name]: value
@@ -12,7 +12,7 @@ function JobDescription({ jobDetails, setJobDetails }) {
   };
 
 
-  const handleClear=()=>{
+  const handleClear = () => {
     setJobDetails({
       jobTitle: '',
       companyName: '',
@@ -51,7 +51,7 @@ function JobDescription({ jobDetails, setJobDetails }) {
             <BriefcaseBusiness className='absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400' />
 
             <input type="text" name='jobTitle' value={jobDetails.jobTitle}
-              onChange={handleChange} 
+              onChange={handleChange}
               placeholder='e.g. Frontend Developer' className='w-full pl-10 pr-4 py-3 text-sm border border-slate-200 
              rounded-lg outline-none focus:border-[#31adcd] focus:ring-3 focus:ring-blue-500/10 transition-al'
             />
@@ -85,7 +85,7 @@ function JobDescription({ jobDetails, setJobDetails }) {
 
         {jobDetails.description && (
           <button type='button'
-             onClick={handleClear}
+            onClick={handleClear}
             className='flex items-center gap-1 text-xs text-slate-500 hover:text-red-500 transition-colors cursor-pointer'
           >
             <X className="size-3.5" />
@@ -116,7 +116,7 @@ Requirements:
 
       <div className='flex items-center justify-between mt-2'>
         <p className="text-xs text-slate-400">
-          <FileText className='inline size-3.5 mr-1'/>
+          <FileText className='inline size-3.5 mr-1' />
           Paste the complete job description for better keyword matching.
         </p>
 

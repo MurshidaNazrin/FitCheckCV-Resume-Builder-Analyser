@@ -1,16 +1,6 @@
-import {
-    CheckCircle2,
-    AlertCircle,
-    TrendingUp,
-    ThumbsUp,
-    AlertTriangle
-} from "lucide-react";
+import { CheckCircle2, AlertCircle, TrendingUp, ThumbsUp, AlertTriangle } from "lucide-react";
 
-function AnalysisSummary({
-    matchedPercentage,
-    matchedCount,
-    missingCount,
-    strengths = [],
+function AnalysisSummary({ matchedPercentage, matchedCount, missingCount, strengths = [],
     weaknesses = []
 }) {
 

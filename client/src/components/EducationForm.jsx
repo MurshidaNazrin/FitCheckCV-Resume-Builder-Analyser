@@ -1,16 +1,6 @@
-import {
-  AlertCircle,
-  Award,
-  BookOpen,
-  Calendar,
-  CheckCircle2,
-  GraduationCap,
-  Landmark,
-  Percent,
-  Plus,
-  Trash2,
-} from 'lucide-react';
-import React from 'react';
+import { AlertCircle, Award, BookOpen, Calendar, CheckCircle2, GraduationCap,
+  Landmark, Percent, Plus, Trash2} from 'lucide-react';
+
 
 const EducationForm = ({ data, onChange }) => {
   const addEducation = () => {

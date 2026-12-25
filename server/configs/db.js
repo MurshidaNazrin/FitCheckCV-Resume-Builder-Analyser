@@ -19,7 +19,7 @@ const connectDB = async () => {
             await mongoose.connect(`${mongodbURI}/${projectName}`);
     } catch (error) {
         console.error("Error getting to connect mongoDB", error);
-        
+        throw error;
     }
 }
 
